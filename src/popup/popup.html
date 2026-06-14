@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="popupHeading">Selective CORS Unblocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header>
+      <div class="header-row">
+        <h1 data-i18n="popupHeading">🛡️ CORS Unblocker</h1>
+        <label class="toggle" data-i18n-title="popupToggleTitle" title="Enable / disable extension">
+          <input type="checkbox" id="enableToggle" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <div class="status-row">
+        <span id="statusLabel" class="status-badge status-on" data-i18n="popupStatusOn">Enabled</span>
+        <span id="domainCount" class="count-text">0 domains</span>
+      </div>
+    </main>
+
+    <footer>
+      <button id="optionsBtn" class="btn btn-primary" data-i18n="popupOptionsBtn">
+        ⚙️ Settings
+      </button>
+    </footer>
+  </div>
+
+  <!-- i18n bundles (order matters: en first as fallback) -->
+  <script src="../i18n/en.js"></script>
+  <script src="../i18n/es.js"></script>
+  <script src="../i18n/zh.js"></script>
+  <script src="../i18n/hi.js"></script>
+  <script src="../i18n/ru.js"></script>
+  <script src="../i18n/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

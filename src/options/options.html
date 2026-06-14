@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="optionsTitle">Selective CORS Unblocker — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 data-i18n="optionsHeading">🛡️ Selective CORS Unblocker</h1>
+      <p class="subtitle" data-i18n="optionsSubtitle">
+        Configure the domains on which you want to unblock CORS. The extension will only add CORS headers on responses from these domains. Supports wildcards like *.example.com.
+      </p>
+    </header>
+
+    <main>
+      <section class="add-domain-section">
+        <div class="input-group">
+          <input
+            type="text"
+            id="domainInput"
+            data-i18n-placeholder="optionsInputPlaceholder"
+            placeholder="e.g. api.myservice.com or *.example.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="addBtn" class="btn btn-primary" data-i18n="optionsAddBtn">Add domain</button>
+        </div>
+        <p id="validationMsg" class="validation-msg" aria-live="polite"></p>
+      </section>
+
+      <!-- Language selector -->
+      <section class="lang-section">
+        <label for="langSelect" class="lang-label" data-i18n="optionsLanguageLabel">Language:</label>
+        <select id="langSelect" class="lang-select"></select>
+      </section>
+
+      <section class="domains-section">
+        <div class="section-header">
+          <h2 data-i18n="optionsSectionTitle">Configured domains</h2>
+          <span id="domainCount" class="badge">0</span>
+        </div>
+
+        <!-- Search box -->
+        <div class="search-row">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Search domains…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div id="domainList" class="domain-list">
+          <p class="empty-state" data-i18n="optionsEmptyState">No domains configured. Add one above to get started.</p>
+        </div>
+        <p id="noSearchResults" class="no-results" data-i18n="noSearchResults" style="display:none">No domains match your search.</p>
+      </section>
+
+      <section class="actions-section">
+        <button id="exportBtn" class="btn btn-secondary" data-i18n="optionsExportBtn">📤 Export JSON</button>
+        <button id="importBtn" class="btn btn-secondary" data-i18n="optionsImportBtn">📥 Import JSON</button>
+        <button id="clearAllBtn" class="btn btn-danger" data-i18n="optionsClearAllBtn">🗑️ Clear all</button>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="optionsFooter">Changes are saved automatically.</p>
+      <p class="branding">
+        <a id="brandingLink" href="https://nauraly.com" target="_blank" rel="noopener" data-i18n="branding">Created by Nauraly.com</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Hidden file input for JSON import -->
+  <input type="file" id="importFileInput" accept=".json" style="display:none" />
+
+  <!-- Clear-all confirmation modal -->
+  <dialog id="clearModal" class="modal">
+    <div class="modal-content">
+      <h3 id="clearModalTitle" data-i18n="clearModalTitle">Clear all domains</h3>
+      <p id="clearModalBody" data-i18n="clearModalBody">Are you sure? This will permanently remove all configured domains. This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="clearModalCancel" class="btn btn-secondary" data-i18n="clearModalCancel">Cancel</button>
+        <button id="clearModalConfirm" class="btn btn-danger" data-i18n="clearModalConfirm">Yes, clear all</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- i18n bundles -->
+  <script src="../i18n/en.js"></script>
+  <script src="../i18n/es.js"></script>
+  <script src="../i18n/zh.js"></script>
+  <script src="../i18n/hi.js"></script>
+  <script src="../i18n/ru.js"></script>
+  <script src="../i18n/i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

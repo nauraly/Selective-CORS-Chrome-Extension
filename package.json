@@ -1,0 +1,18 @@
+{
+  "name": "selective-cors-ext",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Chrome extension for selective CORS unblocking with configurable domain allowlist",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:clean": "node scripts/build.js --clean-only",
+    "build:zip": "node scripts/build.js --zip"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "terser": "^5.31.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
